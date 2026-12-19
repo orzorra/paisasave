@@ -87,7 +87,7 @@ export function LandingTopCta() {
         href="/app"
         className="inline-flex items-center justify-center gap-1.5 min-w-[118px] px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[15px] shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
       >
-        <span>{isReturning ? 'Open app' : 'Start free'}</span>
+        <span>{isReturning ? 'Start saving' : 'Start free'}</span>
         <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
       </Link>
     </div>
@@ -104,7 +104,7 @@ export function LandingHeroCta() {
           href="/app"
           className="inline-flex items-center justify-center gap-2 min-w-[160px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
         >
-          <span>{isReturning ? 'Open app' : 'Start free'}</span>
+          <span>{isReturning ? 'Start saving' : 'Start free'}</span>
           <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
         </Link>
         {!isReturning && (
