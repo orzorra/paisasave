@@ -133,7 +133,7 @@ export function InsightsView() {
   );
 
   return (
-    <div className="space-y-8">
+    <div className="flex-1 flex flex-col space-y-8">
       {/* Sub-header with Week / Month Segmented Toggle */}
       <section className="flex flex-wrap items-center justify-between gap-4">
         <p className="font-body text-body-md text-secondary-ink dark:text-dark-on-surface-variant">
@@ -173,7 +173,7 @@ export function InsightsView() {
       </section>
 
       {transactions.length === 0 ? (
-        <section className="bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
           <EmptyState
             icon="chart"
             title="No spending insights yet"
