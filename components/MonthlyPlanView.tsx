@@ -131,7 +131,7 @@ export function MonthlyPlanView() {
     ];
 
   return (
-    <div className="space-y-6">
+    <div className="flex-1 flex flex-col space-y-6">
       {/* Month Switcher + Actions */}
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div className="inline-flex items-center gap-2 bg-pure-white dark:bg-dark-surface-container border border-soft-border dark:border-dark-outline-variant rounded-md p-1 shadow-card">
@@ -356,7 +356,7 @@ export function MonthlyPlanView() {
 
       {/* First-Time Flow or Step-by-Step Waterfall List */}
       {planItems.length === 0 ? (
-        <section className="bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
           {incomePaise > 0 ? (
             <EmptyState
               icon="wallet"

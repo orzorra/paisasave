@@ -293,8 +293,8 @@ export function AppShell({ title, children }: AppShellProps) {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 min-w-0">
-          <div className="w-full px-4 py-4 sm:px-6 lg:py-4 space-y-4">
+        <main className="flex-1 min-w-0 flex flex-col">
+          <div className="w-full flex-1 flex flex-col px-4 py-4 sm:px-6 lg:py-4 space-y-4">
             {pendingLocalImport && (
               <div
                 role="status"

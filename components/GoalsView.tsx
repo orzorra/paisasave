@@ -84,7 +84,7 @@ export function GoalsView() {
   const symbol = getCurrencySymbol(settings.currency);
 
   return (
-    <div className="space-y-6">
+    <div className="flex-1 flex flex-col space-y-6">
       {/* Header Action Bar */}
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
@@ -116,7 +116,7 @@ export function GoalsView() {
       </section>
 
       {allocation.goalProgressList.length === 0 ? (
-        <section className="bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
           <EmptyState
             icon="wallet"
             title="No goals yet. Pick something to save for."

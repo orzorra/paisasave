@@ -155,7 +155,7 @@ export function BudgetsView() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex-1 flex flex-col space-y-6">
       {/* Tab Switcher: Budgets | Plan */}
       <div className="flex items-center justify-between gap-4">
         <div
@@ -195,7 +195,7 @@ export function BudgetsView() {
       {activeTab === 'plan' ? (
         <MonthlyPlanView />
       ) : (
-        <div className="space-y-8">
+        <div className="flex-1 flex flex-col space-y-8">
       {/* Action Bar + Summary */}
       <section className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
@@ -333,7 +333,7 @@ export function BudgetsView() {
 
       {/* Category Budget Cards */}
       {progressList.length === 0 ? (
-        <section className="bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
           <EmptyState
             icon="wallet"
             title="No category budgets yet"
