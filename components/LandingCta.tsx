@@ -38,7 +38,10 @@ function subscribeLocalStorage(onStoreChange: () => void): () => void {
   return () => window.removeEventListener('storage', onStoreChange);
 }
 
-export function useReturningVisitor(): boolean {
+export function useVisitorAuthState(): {
+  isReturning: boolean;
+  hasSession: boolean;
+} {
   const hasLocal = useSyncExternalStore(
     subscribeLocalStorage,
     hasLocalGuestData,
@@ -47,7 +50,7 @@ export function useReturningVisitor(): boolean {
   const [hasSession, setHasSession] = useState(false);
 
   useEffect(() => {
-    if (hasLocal || !isSupabaseConfigured()) return;
+    if (!isSupabaseConfigured()) return;
     let active = true;
 
     const supabase = getSupabaseBrowserClient();
@@ -65,27 +68,38 @@ export function useReturningVisitor(): boolean {
     return () => {
       active = false;
     };
-  }, [hasLocal]);
+  }, []);
 
-  return hasLocal || hasSession;
+  return {
+    isReturning: hasLocal || hasSession,
+    hasSession,
+  };
 }
 
 export function LandingTopCta() {
-  const isReturning = useReturningVisitor();
+  const { isReturning, hasSession } = useVisitorAuthState();
 
   return (
     <div className="flex items-center gap-2 sm:gap-3">
-      {!isReturning && (
-        <Link
-          href="/auth/login"
-          className="px-3.5 py-2 rounded-md font-label font-semibold text-[15px] text-ink hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-        >
-          Log in
-        </Link>
+      {!hasSession && (
+        <>
+          <Link
+            href="/auth/login"
+            className="px-3 py-2 rounded-md font-label font-semibold text-[14px] sm:text-[15px] text-ink hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          >
+            Log in
+          </Link>
+          <Link
+            href="/auth/signup"
+            className="px-3 py-2 rounded-md border border-soft-border bg-pure-white font-label font-semibold text-[14px] sm:text-[15px] text-deep-forest hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          >
+            Sign up
+          </Link>
+        </>
       )}
       <Link
         href="/app"
-        className="inline-flex items-center justify-center gap-1.5 min-w-[118px] px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[15px] shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center gap-1.5 min-w-[118px] px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] sm:text-[15px] shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
       >
         <span>{isReturning ? 'Start saving' : 'Start free'}</span>
         <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -95,11 +109,11 @@ export function LandingTopCta() {
 }
 
 export function LandingHeroCta() {
-  const isReturning = useReturningVisitor();
+  const { isReturning, hasSession } = useVisitorAuthState();
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3.5">
+      <div className="flex flex-wrap items-center gap-3">
         <Link
           href="/app"
           className="inline-flex items-center justify-center gap-2 min-w-[160px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
@@ -107,13 +121,21 @@ export function LandingHeroCta() {
           <span>{isReturning ? 'Start saving' : 'Start free'}</span>
           <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
         </Link>
-        {!isReturning && (
-          <Link
-            href="/auth/login"
-            className="inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-          >
-            Log in
-          </Link>
+        {!hasSession && (
+          <>
+            <Link
+              href="/auth/login"
+              className="inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            >
+              Log in
+            </Link>
+            <Link
+              href="/auth/signup"
+              className="inline-flex items-center justify-center px-3 py-3 font-label font-semibold text-[15px] text-deep-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
+            >
+              Sign up
+            </Link>
+          </>
         )}
       </div>
       <p className="font-label text-[14px] text-secondary-ink min-h-[20px]">
