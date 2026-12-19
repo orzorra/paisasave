@@ -80,35 +80,26 @@ export default function LandingPage() {
 
               <LandingHeroCta />
 
-              {/* Compact 3-point editorial strip */}
-              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-5 border-t border-soft-border">
-                <div className="space-y-1">
+              {/* Compact 3-point strip */}
+              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-soft-border">
+                <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink pt-1">
-                    Monthly waterfall
-                  </p>
-                  <p className="font-body text-[13px] text-[#4A5552]">
-                    Savings first, then daily limits.
+                  <p className="font-title text-[14px] text-ink">
+                    Plan your month
                   </p>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink pt-1">
-                    5-second quick add
-                  </p>
-                  <p className="font-body text-[13px] text-[#4A5552]">
-                    Type petrol 500, press Enter.
+                  <p className="font-title text-[14px] text-ink">
+                    Log in 5 seconds
                   </p>
                 </div>
 
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink pt-1">
-                    Private by default
-                  </p>
-                  <p className="font-body text-[13px] text-[#4A5552]">
-                    Use as guest or back up safely.
+                  <p className="font-title text-[14px] text-ink">
+                    Private &amp; free
                   </p>
                 </div>
               </div>
