@@ -31,6 +31,8 @@ export function BudgetsView() {
   const currency = usePocketwiseStore((s) => s.settings.currency);
   const saveBudget = usePocketwiseStore((s) => s.saveBudget);
   const deleteBudget = usePocketwiseStore((s) => s.deleteBudget);
+  const savePlanItem = usePocketwiseStore((s) => s.savePlanItem);
+  const deletePlanItem = usePocketwiseStore((s) => s.deletePlanItem);
 
   const symbol = getCurrencySymbol(currency);
 
@@ -47,20 +49,24 @@ export function BudgetsView() {
     [categories]
   );
 
-  // Show spending/fixed items from Monthly Plan if present, else fallback to standalone budgets
+  // Merge Monthly Plan spending/fixed items with any standalone budgets
   const effectiveBudgets: Budget[] = useMemo(() => {
     const spendingPlanItems = planItems.filter(
       (i) => i.type === 'spending' || i.type === 'fixed'
     );
-    if (spendingPlanItems.length > 0) {
-      return spendingPlanItems.map((item) => ({
-        id: item.id,
-        categoryId: item.categoryId,
-        monthlyLimitPaise: item.amountPaise,
-        dailyLimitPaise: item.dailyLimitPaise ?? 0,
-      }));
-    }
-    return budgets;
+    const planCategoryIds = new Set(
+      spendingPlanItems.map((i) => i.categoryId)
+    );
+    const mappedPlan = spendingPlanItems.map((item) => ({
+      id: item.id,
+      categoryId: item.categoryId,
+      monthlyLimitPaise: item.amountPaise,
+      dailyLimitPaise: item.dailyLimitPaise ?? 0,
+    }));
+    const extraBudgets = budgets.filter(
+      (b) => !planCategoryIds.has(b.categoryId)
+    );
+    return [...mappedPlan, ...extraBudgets];
   }, [planItems, budgets]);
 
   const progressList = useMemo(
@@ -81,7 +87,7 @@ export function BudgetsView() {
   );
 
   function openNewForm() {
-    const usedIds = new Set(budgets.map((b) => b.categoryId));
+    const usedIds = new Set(effectiveBudgets.map((b) => b.categoryId));
     const firstUnused =
       expenseCategories.find((c) => !usedIds.has(c.id)) ?? expenseCategories[0];
     const defaultMonthlyPaise = 400_000;
@@ -144,12 +150,42 @@ export function BudgetsView() {
       return;
     }
 
-    await saveBudget({
-      id: editingBudgetId ?? undefined,
-      categoryId,
-      monthlyLimitPaise: monthlyPaise,
-      dailyLimitPaise: dailyPaise,
-    });
+    const existingPlanItem = editingBudgetId
+      ? planItems.find((i) => i.id === editingBudgetId)
+      : undefined;
+    const isLegacyBudgetEdit =
+      Boolean(editingBudgetId) &&
+      !existingPlanItem &&
+      budgets.some((b) => b.id === editingBudgetId);
+
+    if (isLegacyBudgetEdit) {
+      await saveBudget({
+        id: editingBudgetId ?? undefined,
+        categoryId,
+        monthlyLimitPaise: monthlyPaise,
+        dailyLimitPaise: dailyPaise,
+      });
+    } else {
+      const targetPlanItem =
+        existingPlanItem ??
+        planItems.find(
+          (i) =>
+            i.categoryId === categoryId &&
+            (i.type === 'spending' || i.type === 'fixed')
+        );
+      const res = await savePlanItem({
+        id: targetPlanItem?.id,
+        categoryId,
+        type: targetPlanItem?.type ?? 'spending',
+        amountPaise: monthlyPaise,
+        dailyLimitPaise: dailyPaise,
+      });
+      if (!res.ok) {
+        setFormError(res.error);
+        return;
+      }
+    }
+
     setPanelOpen(false);
     setEditingBudgetId(null);
   }
@@ -232,7 +268,11 @@ export function BudgetsView() {
               <button
                 type="button"
                 onClick={async () => {
-                  await deleteBudget(editingBudgetId);
+                  if (planItems.some((i) => i.id === editingBudgetId)) {
+                    await deletePlanItem(editingBudgetId);
+                  } else {
+                    await deleteBudget(editingBudgetId);
+                  }
                   setPanelOpen(false);
                   setEditingBudgetId(null);
                 }}

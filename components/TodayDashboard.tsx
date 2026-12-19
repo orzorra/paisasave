@@ -70,20 +70,22 @@ export function TodayDashboard() {
     [now]
   );
 
-  // Use plan items for daily limits & budgets at a glance when a plan exists
+  // Merge Monthly Plan spending/fixed items with any standalone budgets
   const effectiveBudgets: Budget[] = useMemo(() => {
     const planBudgets = planItems.filter(
       (i) => i.type === 'spending' || i.type === 'fixed'
     );
-    if (planBudgets.length > 0) {
-      return planBudgets.map((item) => ({
-        id: item.id,
-        categoryId: item.categoryId,
-        monthlyLimitPaise: item.amountPaise,
-        dailyLimitPaise: item.dailyLimitPaise ?? 0,
-      }));
-    }
-    return budgets;
+    const planCategoryIds = new Set(planBudgets.map((i) => i.categoryId));
+    const mappedPlan = planBudgets.map((item) => ({
+      id: item.id,
+      categoryId: item.categoryId,
+      monthlyLimitPaise: item.amountPaise,
+      dailyLimitPaise: item.dailyLimitPaise ?? 0,
+    }));
+    const extraBudgets = budgets.filter(
+      (b) => !planCategoryIds.has(b.categoryId)
+    );
+    return [...mappedPlan, ...extraBudgets];
   }, [planItems, budgets]);
 
   const monthIncomePaise = useMemo(
