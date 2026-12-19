@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Paisa Save app icon</title>
+  <rect width="512" height="512" rx="116" fill="#0F3D3E"/>
+  <path d="M139 386V174c0-65 48-113 116-113h66c73 0 121 43 121 109 0 65-48 109-121 109H239"
+        fill="none" stroke="#F7F4EE" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M239 279c38 0 67-12 88-35 18-20 27-45 27-74 0-34-12-61-35-80"
+        fill="none" stroke="#E8A33D" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M259 386c67-3 120-26 161-68" fill="none" stroke="#F7F4EE" stroke-width="27" stroke-linecap="round"/>
+  <path d="M401 318l29 0-3 29" fill="none" stroke="#E8A33D" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

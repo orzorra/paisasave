@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 180 180" fill="none">
+  <title>Pocketwise app icon</title>
+  <rect x="8" y="8" width="164" height="164" rx="50" fill="#EFB34A"/>
+  <g stroke="#173D38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 56.5C48 49.6 53.6 44 60.5 44H113"/>
+    <path d="M48 59.5C48 54.8 51.8 51 56.5 51H114.5C121.4 51 127 56.6 127 63.5V115.5C127 122.4 121.4 128 114.5 128H60.5C53.6 128 48 122.4 48 115.5V59.5Z" fill="#F7C96D"/>
+    <path d="M48 71H127"/>
+    <path d="M100 91H127V110H100C94.8 110 90.5 105.7 90.5 100.5C90.5 95.3 94.8 91 100 91Z" fill="#173D38" stroke="#173D38"/>
+    <circle cx="103" cy="100.5" r="3.2" fill="#EFB34A" stroke="none"/>
+  </g>
+</svg>
