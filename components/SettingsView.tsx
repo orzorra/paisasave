@@ -12,7 +12,7 @@ import {
 } from '@/lib/supabase/client';
 import { getPasswordStrength, PasswordSchema } from '@/lib/validation/schemas';
 import { CardHeader } from './CardHeader';
-import type { CurrencyCode, OverspendIntensity, ThemeMode } from '@/types/models';
+import type { CurrencyCode, OverspendIntensity } from '@/types/models';
 
 export function SettingsView() {
   const authUser = usePocketwiseStore((s) => s.authUser);
@@ -137,7 +137,7 @@ export function SettingsView() {
           icon="gear"
           eyebrow="SETTINGS"
           title="Display & currency"
-          subtitle="Adjust how numbers, text, and colours appear across Paisa Save."
+          subtitle="Adjust how numbers and text appear across Paisa Save."
         />
 
         {/* Currency Selector */}
@@ -209,38 +209,6 @@ export function SettingsView() {
             <span className="font-headline text-headline-sm text-ink dark:text-dark-on-surface tabular-nums">
               {formatMoney(-21_000, settings.currency)}
             </span>
-          </div>
-        </div>
-
-        {/* Theme Toggle */}
-        <div className="space-y-3 pt-2 border-t border-soft-border dark:border-dark-outline-variant">
-          <p className="font-title text-title-md text-ink dark:text-dark-on-surface">
-            Appearance
-          </p>
-          <div
-            className="grid grid-cols-3 gap-3 max-w-md"
-            role="group"
-            aria-label="Theme preference"
-          >
-            {(['light', 'dark', 'system'] as ThemeMode[]).map((mode) => {
-              const active = settings.theme === mode;
-              const label = mode.charAt(0).toUpperCase() + mode.slice(1);
-              return (
-                <button
-                  key={mode}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => void updateSettings({ theme: mode })}
-                  className={`py-3 px-4 rounded-md border font-title text-title-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron ${
-                    active
-                      ? 'bg-deep-forest text-light-on-primary border-deep-forest'
-                      : 'bg-pure-white dark:bg-dark-surface-container-low text-ink dark:text-dark-on-surface border-soft-border dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
           </div>
         </div>
 

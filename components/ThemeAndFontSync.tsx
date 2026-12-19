@@ -20,22 +20,8 @@ export function ThemeAndFontSync() {
   }, [settings.textSizePx]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function applyTheme() {
-      const isDark =
-        settings.theme === 'dark' ||
-        (settings.theme === 'system' && media.matches);
-      root.classList.toggle('dark', isDark);
-    }
-
-    applyTheme();
-    if (settings.theme === 'system') {
-      media.addEventListener('change', applyTheme);
-      return () => media.removeEventListener('change', applyTheme);
-    }
-  }, [settings.theme]);
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   return null;
 }
