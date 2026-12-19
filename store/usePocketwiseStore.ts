@@ -218,16 +218,21 @@ export const usePocketwiseStore = create<PocketwiseState>((set, get) => ({
     if (isSupabaseConfigured()) {
       try {
         const supabase = getSupabaseBrowserClient();
-        const { data } = await supabase.auth.getUser();
-        if (data.user && data.user.email_confirmed_at) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const sessionUser = sessionData.session?.user;
+        if (sessionUser && sessionUser.email_confirmed_at) {
           confirmedUser = {
-            id: data.user.id,
-            email: data.user.email ?? '',
+            id: sessionUser.id,
+            email: sessionUser.email ?? '',
           };
         }
       } catch {
         confirmedUser = null;
       }
+    }
+
+    if (confirmedUser && !get().authUser) {
+      set({ authUser: confirmedUser });
     }
 
     const adapter = getStorageAdapter(Boolean(confirmedUser));

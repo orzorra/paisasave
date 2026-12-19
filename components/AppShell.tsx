@@ -56,6 +56,7 @@ export function AppShell({ title, children }: AppShellProps) {
   const categories = usePocketwiseStore((s) => s.categories);
   const currency = usePocketwiseStore((s) => s.settings.currency);
   const addTransaction = usePocketwiseStore((s) => s.addTransaction);
+  const initialized = usePocketwiseStore((s) => s.initialized);
   const authUser = usePocketwiseStore((s) => s.authUser);
   const pendingLocalImport = usePocketwiseStore((s) => s.pendingLocalImport);
   const importLocalDataToCloud = usePocketwiseStore(
@@ -187,8 +188,10 @@ export function AppShell({ title, children }: AppShellProps) {
 
         {/* Bottom Add Expense CTA + Storage Status Badge */}
         <div className="pt-5 border-t border-light-on-primary/15 space-y-3">
-          <div className="flex items-center gap-2 px-2 text-light-on-primary/70 font-label text-[12px]">
-            {authUser ? (
+          <div className="flex items-center gap-2 px-2 text-light-on-primary/70 font-label text-[12px] min-h-[20px]">
+            {!initialized && !authUser ? (
+              <span className="inline-block h-3 w-28 rounded bg-white/15 animate-pulse" />
+            ) : authUser ? (
               <>
                 <CloudCheck weight="duotone" className="w-4 h-4 text-saffron shrink-0" aria-hidden="true" />
                 <span>Your data is backed up</span>
@@ -405,7 +408,7 @@ export function AppShell({ title, children }: AppShellProps) {
                   title={authUser?.email ?? 'Guest (on this device)'}
                   className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-deep-forest dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container inline-flex items-center justify-center font-title text-title-md border border-soft-border dark:border-dark-outline-variant shadow-card hover:bg-deep-forest-hover dark:hover:bg-deep-forest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
                 >
-                  {getProfileInitials(authUser?.email)}
+                  {!initialized && !authUser ? '' : getProfileInitials(authUser?.email)}
                 </Link>
               </div>
             </header>

@@ -491,7 +491,11 @@ export function TodayDashboard() {
               action={{ label: 'View all', href: '/app/budgets' }}
             />
 
-            {budgetProgressList.length === 0 ? (
+            {!initialized ? (
+              <div className="flex-1 px-4 py-8 flex items-center justify-center text-center font-body text-body-md text-secondary-ink dark:text-dark-on-surface-variant">
+                Loading budgets...
+              </div>
+            ) : budgetProgressList.length === 0 ? (
               <div className="flex-1 flex">
                 <EmptyState
                   compact
@@ -560,7 +564,7 @@ export function TodayDashboard() {
           </article>
 
           {/* Dismissible Guest Backup Prompt */}
-          {!authUser && !backupPromptDismissed && (
+          {initialized && !authUser && !backupPromptDismissed && (
             <article className="bg-[#FBF9F4] dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-3.5 shadow-card flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-headline font-semibold text-[14px] text-ink dark:text-dark-on-surface">
