@@ -82,20 +82,12 @@ export function LandingTopCta() {
   return (
     <div className="flex items-center gap-2 sm:gap-3">
       {!hasSession && (
-        <>
-          <Link
-            href="/auth/login"
-            className="px-3 py-2 rounded-md font-label font-semibold text-[14px] sm:text-[15px] text-ink hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/auth/signup"
-            className="px-3 py-2 rounded-md border border-soft-border bg-pure-white font-label font-semibold text-[14px] sm:text-[15px] text-deep-forest hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-          >
-            Sign up
-          </Link>
-        </>
+        <Link
+          href="/auth/login"
+          className="px-3.5 py-2 rounded-md font-label font-semibold text-[14px] sm:text-[15px] text-ink hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+        >
+          Log in
+        </Link>
       )}
       <Link
         href="/app"
@@ -122,20 +114,12 @@ export function LandingHeroCta() {
           <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
         </Link>
         {!hasSession && (
-          <>
-            <Link
-              href="/auth/login"
-              className="inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
-            >
-              Log in
-            </Link>
-            <Link
-              href="/auth/signup"
-              className="inline-flex items-center justify-center px-3 py-3 font-label font-semibold text-[15px] text-deep-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
-            >
-              Sign up
-            </Link>
-          </>
+          <Link
+            href="/auth/login"
+            className="inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          >
+            Log in
+          </Link>
         )}
       </div>
       <p className="font-label text-[14px] text-secondary-ink min-h-[20px]">
