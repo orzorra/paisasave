@@ -15,8 +15,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Paisa Save — Calm Expense Tracker",
-  description: "A calm, desktop-first personal expense and budget tracker.",
+  metadataBase: new URL("https://paisasave.online"),
+  title: "Paisa Save: Plan your budget, track expenses, reach your goals",
+  description:
+    "Set a calm monthly budget, track every rupee in seconds, and reach your savings goals with Paisa Save.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

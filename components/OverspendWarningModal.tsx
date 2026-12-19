@@ -95,7 +95,7 @@ export function OverspendWarningModal() {
             transition={{ duration: 0.3 }}
             className="w-full max-w-[720px] bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-5 sm:p-6 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center max-h-[92vh] overflow-y-auto"
           >
-            {/* Left Doom Image (~45%) */}
+            {/* Left Guardian Image (~45%) */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -103,7 +103,7 @@ export function OverspendWarningModal() {
               className="md:col-span-5 relative rounded-[20px] overflow-hidden bg-deep-forest"
             >
               <Image
-                src="/images/doom3.webp"
+                src="/images/broki-guardian.png"
                 alt="Warning: you are over budget"
                 width={640}
                 height={856}
@@ -134,7 +134,7 @@ export function OverspendWarningModal() {
 
               <div className="space-y-1">
                 <p className="font-display font-semibold text-[18px] text-deep-forest dark:text-saffron">
-                  Doom says:
+                  Broki says:
                 </p>
                 <h2
                   id="overspend-modal-title"

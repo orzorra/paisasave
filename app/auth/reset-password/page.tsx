@@ -42,7 +42,7 @@ export default function ResetPasswordPage() {
         return;
       }
       setDone(true);
-      setTimeout(() => router.push('/'), 1200);
+      setTimeout(() => router.push('/app'), 1200);
     } catch {
       setError('Unable to update password right now.');
     } finally {

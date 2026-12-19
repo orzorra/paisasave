@@ -30,11 +30,11 @@ interface AppShellProps {
 }
 
 const NAV_ITEMS: { href: string; label: string; icon: SidebarNavIconKey }[] = [
-  { href: '/', label: 'Today', icon: 'today' },
-  { href: '/budgets', label: 'Budgets', icon: 'budgets' },
-  { href: '/goals', label: 'Goals', icon: 'goals' },
-  { href: '/insights', label: 'Insights', icon: 'insights' },
-  { href: '/settings', label: 'Settings', icon: 'settings' },
+  { href: '/app', label: 'Today', icon: 'today' },
+  { href: '/app/budgets', label: 'Budgets', icon: 'budgets' },
+  { href: '/app/goals', label: 'Goals', icon: 'goals' },
+  { href: '/app/insights', label: 'Insights', icon: 'insights' },
+  { href: '/app/settings', label: 'Settings', icon: 'settings' },
 ];
 
 function getProfileInitials(email?: string | null): string {
@@ -133,7 +133,7 @@ export function AppShell({ title, children }: AppShellProps) {
         <div className="space-y-8">
           {/* Brand Logo */}
           <Link
-            href="/"
+            href="/app"
             onClick={onNavigate}
             className="flex items-center gap-3 rounded-md px-2 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
           >
@@ -153,7 +153,7 @@ export function AppShell({ title, children }: AppShellProps) {
           <nav aria-label="Main navigation" className="space-y-1.5">
             {NAV_ITEMS.map(({ href, label, icon }) => {
               const isActive =
-                href === '/' ? pathname === '/' : pathname.startsWith(href);
+                href === '/app' ? pathname === '/app' : pathname.startsWith(href);
               return (
                 <Link
                   key={href}
@@ -236,7 +236,7 @@ export function AppShell({ title, children }: AppShellProps) {
             >
               <List weight="bold" className="w-6 h-6" aria-hidden="true" />
             </button>
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link href="/app" className="flex items-center gap-2.5">
               <Image
                 src="/paisaflow-icon.svg"
                 alt=""
@@ -396,7 +396,7 @@ export function AppShell({ title, children }: AppShellProps) {
 
                 {/* Profile Avatar */}
                 <Link
-                  href="/settings"
+                  href="/app/settings"
                   aria-label={
                     authUser?.email
                       ? `Profile and settings for ${authUser.email}`

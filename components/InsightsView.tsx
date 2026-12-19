@@ -181,7 +181,7 @@ export function InsightsView() {
               <>
                 Log a few entries or load sample data in{' '}
                 <Link
-                  href="/settings"
+                  href="/app/settings"
                   className="text-deep-forest dark:text-saffron underline font-medium"
                 >
                   Settings

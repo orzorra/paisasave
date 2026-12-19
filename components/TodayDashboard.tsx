@@ -208,7 +208,7 @@ export function TodayDashboard() {
               toward {topGoalProgress.goal.name}.
             </p>
             <Link
-              href="/goals"
+              href="/app/goals"
               className="font-label font-semibold text-[14px] underline"
             >
               View goal
@@ -392,7 +392,7 @@ export function TodayDashboard() {
                     Type &ldquo;petrol 500&rdquo; in the quick-add bar above,
                     press N to add an entry, or load sample data in{' '}
                     <Link
-                      href="/settings"
+                      href="/app/settings"
                       className="text-deep-forest dark:text-saffron underline font-medium"
                     >
                       Settings
@@ -486,7 +486,7 @@ export function TodayDashboard() {
               title="Budgets at a glance"
               subtitle={monthLabel}
               alertDot={budgetProgressList.some((b) => b.status === 'over')}
-              action={{ label: 'View all', href: '/budgets' }}
+              action={{ label: 'View all', href: '/app/budgets' }}
             />
 
             {budgetProgressList.length === 0 ? (
@@ -507,7 +507,7 @@ export function TodayDashboard() {
                   action={{
                     label:
                       monthIncomePaise > 0 ? 'Plan this month' : 'Create a budget',
-                    href: '/budgets?tab=plan',
+                    href: '/app/budgets?tab=plan',
                   }}
                 />
               </div>
@@ -596,7 +596,7 @@ export function TodayDashboard() {
               subtitle={`Today's potential saving: ${formatMoney(goalsAllocation.todayPotentialSavingPaise, currency)}`}
               action={{
                 label: topGoalProgress ? 'Manage' : 'Set goal',
-                href: '/goals',
+                href: '/app/goals',
               }}
             />
 

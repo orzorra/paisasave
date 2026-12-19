@@ -46,7 +46,7 @@ export function AuthShell({
 
         <p className="text-center font-label text-label-md text-secondary-ink dark:text-dark-on-surface-variant">
           <Link
-            href="/"
+            href="/app"
             className="text-deep-forest dark:text-saffron hover:underline font-medium"
           >
             Continue as guest on this device

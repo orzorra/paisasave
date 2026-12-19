@@ -57,7 +57,7 @@ export default function LoginPage() {
       }
 
       await refreshAuthSession();
-      router.push('/');
+      router.push('/app');
       router.refresh();
     } catch {
       setError('Unable to sign in right now. Please try again.');
