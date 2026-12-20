@@ -37,11 +37,11 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-light-surface text-ink flex flex-col justify-between">
       {/* Top Bar */}
-      <header className="border-b border-soft-border bg-light-surface/90 backdrop-blur-md">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-soft-border bg-light-surface/90 backdrop-blur-md">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-md px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            className="inline-flex items-center gap-2.5 rounded-md px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron shrink-0"
           >
             <Image
               src="/paisaflow-icon.svg"
@@ -51,7 +51,7 @@ export default function LandingPage() {
               className="w-8 h-8 shrink-0"
               priority
             />
-            <span className="font-display font-semibold text-[20px] text-deep-forest tracking-tight">
+            <span className="font-display font-semibold text-[19px] sm:text-[20px] text-deep-forest tracking-tight">
               Paisa <span className="text-[#B9791A]">Save</span>
             </span>
           </Link>
@@ -62,18 +62,18 @@ export default function LandingPage() {
 
       {/* Single-Viewport Hero */}
       <main className="flex-1 flex items-center">
-        <section className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-8 sm:py-10">
+        <section className="w-full max-w-[1120px] mx-auto px-5 sm:px-6 py-7 sm:py-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5 animate-fade-up">
-              <p className="font-label font-semibold text-[12px] uppercase tracking-[0.12em] text-[#B9791A]">
+              <p className="font-label font-semibold text-[11.5px] sm:text-[12px] uppercase tracking-[0.12em] text-[#B9791A]">
                 Daily money tracker · Built for India
               </p>
 
-              <h1 className="font-display font-semibold text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.08] tracking-[-0.02em] text-ink">
+              <h1 className="font-display font-semibold text-[34px] sm:text-[46px] lg:text-[52px] leading-[1.08] tracking-[-0.02em] text-ink">
                 Plan your month. Save for what matters.
               </h1>
 
-              <p className="font-body text-[17px] sm:text-[19px] leading-[1.55] text-[#4A5552] max-w-[500px]">
+              <p className="font-body text-[16px] sm:text-[19px] leading-[1.55] text-[#4A5552] max-w-[500px]">
                 Set a budget, track every rupee in seconds, and reach your
                 goals, like that new iPhone.
               </p>
@@ -81,24 +81,24 @@ export default function LandingPage() {
               <LandingHeroCta />
 
               {/* Compact 3-point strip */}
-              <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-soft-border">
+              <div className="pt-4 grid grid-cols-3 gap-3 sm:gap-4 border-t border-soft-border">
                 <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink">
+                  <p className="font-title text-[12.5px] sm:text-[14px] leading-snug text-ink">
                     Plan your month
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink">
+                  <p className="font-title text-[12.5px] sm:text-[14px] leading-snug text-ink">
                     Log in 5 seconds
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
                   <span className="block w-5 h-0.5 bg-saffron rounded-full" aria-hidden="true" />
-                  <p className="font-title text-[14px] text-ink">
+                  <p className="font-title text-[12.5px] sm:text-[14px] leading-snug text-ink">
                     Private &amp; free
                   </p>
                 </div>
@@ -109,7 +109,7 @@ export default function LandingPage() {
             <div className="lg:col-span-6">
               <div
                 aria-label="Preview of the Paisa Save Today dashboard"
-                className="animate-float-gentle rounded-[24px] bg-pure-white border border-soft-border p-4 sm:p-5 shadow-[0_12px_36px_-8px_rgba(15,61,62,0.14),0_2px_8px_rgba(15,61,62,0.06)] space-y-3.5"
+                className="lg:animate-float-gentle rounded-[20px] sm:rounded-[24px] bg-pure-white border border-soft-border p-4 sm:p-5 shadow-[0_12px_36px_-8px_rgba(15,61,62,0.14),0_2px_8px_rgba(15,61,62,0.06)] space-y-3 sm:space-y-3.5"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch">
                   <div className="sm:col-span-7 rounded-lg bg-[#FBF9F4] border border-soft-border p-4 flex items-center gap-4">
@@ -190,7 +190,7 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-soft-border divide-y divide-soft-border bg-pure-white">
+                <div className="hidden sm:block rounded-lg border border-soft-border divide-y divide-soft-border bg-pure-white">
                   <div className="px-4 py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <span className="w-8 h-8 rounded-md bg-light-surface-container-low text-deep-forest inline-flex items-center justify-center shrink-0">
@@ -264,7 +264,7 @@ export default function LandingPage() {
 
       {/* Compact Footer */}
       <footer className="border-t border-soft-border bg-light-surface py-4">
-        <div className="max-w-[1120px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-label text-[13px] text-[#4A5552]">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-6 flex flex-wrap items-center justify-between gap-3 font-label text-[13px] text-[#4A5552]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link
               href="/privacy"

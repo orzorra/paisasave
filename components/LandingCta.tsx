@@ -104,11 +104,11 @@ export function LandingHeroCta() {
   const { isReturning, hasSession } = useVisitorAuthState();
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="space-y-2.5">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
         <Link
           href="/app"
-          className="inline-flex items-center justify-center gap-2 min-w-[160px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-w-[168px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
         >
           <span>{isReturning ? 'Start saving' : 'Start free'}</span>
           <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -116,13 +116,13 @@ export function LandingHeroCta() {
         {!hasSession && (
           <Link
             href="/auth/login"
-            className="inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
           >
             Log in
           </Link>
         )}
       </div>
-      <p className="font-label text-[14px] text-secondary-ink min-h-[20px]">
+      <p className="font-label text-[13.5px] sm:text-[14px] text-secondary-ink min-h-[20px]">
         {isReturning
           ? 'Welcome back — your workspace is ready.'
           : 'Free. No sign-up needed to try.'}
