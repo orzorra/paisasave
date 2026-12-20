@@ -20,7 +20,7 @@ import type { Budget } from '@/types/models';
 
 export function BudgetsView() {
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get('tab') === 'plan' ? 'plan' : 'budgets';
+  const initialTab = searchParams.get('tab') === 'budgets' ? 'budgets' : 'plan';
   const [activeTab, setActiveTab] = useState<'budgets' | 'plan'>(initialTab);
 
   const { now } = useCurrentDate();
@@ -192,26 +192,13 @@ export function BudgetsView() {
 
   return (
     <div className="flex-1 flex flex-col space-y-6">
-      {/* Tab Switcher: Budgets | Plan */}
+      {/* Tab Switcher: Plan | Budgets */}
       <div className="flex items-center justify-between gap-4">
         <div
           className="inline-flex p-1 rounded-md bg-pure-white dark:bg-dark-surface-container border border-soft-border dark:border-dark-outline-variant shadow-card"
           role="tablist"
-          aria-label="Budgets and Monthly Plan"
+          aria-label="Monthly Plan and Budgets"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'budgets'}
-            onClick={() => setActiveTab('budgets')}
-            className={`px-4 py-2 rounded-sm font-label font-semibold text-title-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron ${
-              activeTab === 'budgets'
-                ? 'bg-deep-forest text-light-on-primary'
-                : 'text-secondary-ink dark:text-dark-on-surface-variant hover:text-ink dark:hover:text-dark-on-surface'
-            }`}
-          >
-            Budgets
-          </button>
           <button
             type="button"
             role="tab"
@@ -224,6 +211,19 @@ export function BudgetsView() {
             }`}
           >
             Plan
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'budgets'}
+            onClick={() => setActiveTab('budgets')}
+            className={`px-4 py-2 rounded-sm font-label font-semibold text-title-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron ${
+              activeTab === 'budgets'
+                ? 'bg-deep-forest text-light-on-primary'
+                : 'text-secondary-ink dark:text-dark-on-surface-variant hover:text-ink dark:hover:text-dark-on-surface'
+            }`}
+          >
+            Budgets
           </button>
         </div>
       </div>

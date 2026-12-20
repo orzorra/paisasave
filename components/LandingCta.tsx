@@ -80,21 +80,21 @@ export function LandingTopCta() {
   const { isReturning, hasSession } = useVisitorAuthState();
 
   return (
-    <div className="flex items-center gap-2 sm:gap-3">
+    <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
       {!hasSession && (
         <Link
           href="/auth/login"
-          className="px-3.5 py-2 rounded-md font-label font-semibold text-[14px] sm:text-[15px] text-ink hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+          className="px-2.5 sm:px-3.5 py-2 rounded-md font-label font-semibold text-[14px] sm:text-[15px] text-ink whitespace-nowrap hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
         >
           Log in
         </Link>
       )}
       <Link
         href="/app"
-        className="inline-flex items-center justify-center gap-1.5 min-w-[118px] px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] sm:text-[15px] shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center gap-1.5 sm:min-w-[118px] px-3 sm:px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] sm:text-[15px] whitespace-nowrap shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
       >
         <span>{isReturning ? 'Start saving' : 'Start free'}</span>
-        <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
+        <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
       </Link>
     </div>
   );

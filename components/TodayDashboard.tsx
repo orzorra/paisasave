@@ -278,11 +278,21 @@ export function TodayDashboard() {
                 ? `of ${formatMoney(overview.totalDailyLimitPaise, currency)} daily limit`
                 : 'No daily limits set yet'}
             </p>
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-label-md ${statusBadge.cls}`}
-            >
-              {statusBadge.text}
-            </span>
+            {overview.totalDailyLimitPaise === 0 ? (
+              <Link
+                href="/app/budgets?tab=plan"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6E7C8] hover:bg-saffron-soft text-deep-forest border border-[rgba(232,163,61,0.35)] font-label font-semibold text-label-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+              >
+                <span>Add your monthly income &amp; plan</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-label-md ${statusBadge.cls}`}
+              >
+                {statusBadge.text}
+              </span>
+            )}
           </div>
         </article>
 
