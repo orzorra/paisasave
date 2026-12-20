@@ -42,15 +42,11 @@ export default function PrivacyPage() {
 
       <main className="max-w-[800px] mx-auto px-4 sm:px-6 py-12 space-y-8">
         <div className="space-y-3">
-          <span className="inline-flex px-3 py-1 rounded-full bg-[#F6E7C8] border border-[rgba(232,163,61,0.35)] font-label font-semibold text-[12px] uppercase tracking-[0.08em] text-[#8F5C10]">
-            Draft for review
-          </span>
           <h1 className="font-display font-semibold text-[36px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink">
             Privacy Policy
           </h1>
           <p className="font-body text-[16px] text-[#4A5552]">
-            This draft explains in plain language how Paisa Save handles your
-            information. Please review and customise before publishing.
+            How Paisa Save handles your information in plain language.
           </p>
         </div>
 
@@ -104,22 +100,6 @@ export default function PrivacyPage() {
               </Link>
               . To permanently delete your account and all synced cloud data,
               open Settings → Account → Delete account.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-display font-semibold text-[22px]">
-              5. Contact
-            </h2>
-            <p className="text-[#4A5552]">
-              Questions about this policy can be sent to{' '}
-              <a
-                href="mailto:hello@paisasave.online"
-                className="text-deep-forest underline font-medium"
-              >
-                hello@paisasave.online
-              </a>
-              .
             </p>
           </section>
         </article>

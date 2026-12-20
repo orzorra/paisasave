@@ -7,6 +7,7 @@ import {
   Coffee,
   DeviceMobile,
   GasPump,
+  InstagramLogo,
 } from '@phosphor-icons/react/dist/ssr';
 import {
   LandingBandCta,
@@ -402,24 +403,76 @@ export default function LandingPage() {
         </section>
       </main>
 
-      {/* Footer (Ivory) */}
-      <footer className="border-t border-soft-border bg-light-surface py-6">
-        <div className="max-w-[1120px] mx-auto px-5 sm:px-6 flex flex-wrap items-center justify-between gap-3 font-label text-[13px] text-[#3F4A47]">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+      {/* Footer */}
+      <footer className="bg-[#EFEAE0] border-t border-[#E3DCCB] py-10">
+        <div className="max-w-[1120px] mx-auto px-5 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left md:items-center">
+          {/* Left: Logo + Tagline */}
+          <div className="flex flex-col items-center md:items-start space-y-1.5">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2.5 min-h-[44px] rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            >
+              <Image
+                src="/paisaflow-icon.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="w-7 h-7 shrink-0"
+              />
+              <span className="font-display font-semibold text-[19px] text-deep-forest tracking-tight">
+                Paisa <span className="text-[#8A570E]">Save</span>
+              </span>
+            </Link>
+            <p className="font-body text-[14px] text-[#3F4A47]">
+              Plan your month. Save for what matters.
+            </p>
+          </div>
+
+          {/* Center: Privacy & Terms */}
+          <nav
+            aria-label="Footer navigation"
+            className="flex items-center justify-center gap-4 font-label font-medium text-[14px] text-[#3F4A47]"
+          >
             <Link
               href="/privacy"
-              className="hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
+              className="min-h-[44px] inline-flex items-center px-2 hover:text-ink hover:underline transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
+              className="min-h-[44px] inline-flex items-center px-2 hover:text-ink hover:underline transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
             >
               Terms
             </Link>
+          </nav>
+
+          {/* Right: Credit Block */}
+          <div className="flex flex-col items-center md:text-right md:items-end space-y-0.5">
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-1.5 font-body font-medium text-[14px] text-ink">
+              <span>Built by Ajin</span>
+              <span aria-hidden="true" className="text-[#3F4A47]">
+                ·
+              </span>
+              <a
+                href="https://instagram.com/coffee.with.ajin"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ajin on Instagram (opens in a new tab)"
+                className="group/ig min-h-[44px] inline-flex items-center gap-1.5 px-1 text-ink hover:text-[#B9791A] hover:underline transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron rounded-sm"
+              >
+                <InstagramLogo
+                  weight="duotone"
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 ease-out group-hover/ig:-translate-y-[1px] motion-reduce:transform-none"
+                  aria-hidden="true"
+                />
+                <span>@coffee.with.ajin</span>
+              </a>
+            </div>
+            <p className="font-body text-[13px] text-[#3F4A47]">
+              Made in Kochi, Kerala. · © 2026 Paisa Save
+            </p>
           </div>
-          <span>Made in Kochi, Kerala.</span>
         </div>
       </footer>
     </div>

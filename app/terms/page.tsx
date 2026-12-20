@@ -42,15 +42,11 @@ export default function TermsPage() {
 
       <main className="max-w-[800px] mx-auto px-4 sm:px-6 py-12 space-y-8">
         <div className="space-y-3">
-          <span className="inline-flex px-3 py-1 rounded-full bg-[#F6E7C8] border border-[rgba(232,163,61,0.35)] font-label font-semibold text-[12px] uppercase tracking-[0.08em] text-[#8F5C10]">
-            Draft for review
-          </span>
           <h1 className="font-display font-semibold text-[36px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink">
             Terms of Use
           </h1>
           <p className="font-body text-[16px] text-[#4A5552]">
-            Plain-language draft terms for using Paisa Save. Please review
-            before publishing.
+            Plain-language terms for using Paisa Save.
           </p>
         </div>
 
@@ -92,22 +88,6 @@ export default function TermsPage() {
               Paisa Save is provided &ldquo;as is&rdquo; without warranties of
               uninterrupted availability. We recommend exporting a CSV backup
               periodically if you store important records.
-            </p>
-          </section>
-
-          <section className="space-y-2">
-            <h2 className="font-display font-semibold text-[22px]">
-              4. Contact
-            </h2>
-            <p className="text-[#4A5552]">
-              For questions about these terms, reach out to{' '}
-              <a
-                href="mailto:hello@paisasave.online"
-                className="text-deep-forest underline font-medium"
-              >
-                hello@paisasave.online
-              </a>
-              .
             </p>
           </section>
         </article>
