@@ -373,7 +373,7 @@ export function BudgetsView() {
 
       {/* Category Budget Cards */}
       {progressList.length === 0 ? (
-        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-[linear-gradient(180deg,#FFF4DB,#FFF9EC)] dark:bg-[linear-gradient(180deg,rgba(232,163,61,0.16),rgba(232,163,61,0.08))] rounded-[24px] border border-[#F2E2B8] dark:border-[#3A3526] p-5 sm:p-6 shadow-card">
           <EmptyState
             icon="wallet"
             title="No category budgets yet"

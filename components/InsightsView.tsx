@@ -173,7 +173,7 @@ export function InsightsView() {
       </section>
 
       {transactions.length === 0 ? (
-        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-[#EBF1F0] dark:bg-[rgba(15,61,62,0.18)] rounded-[24px] border border-[#D3E0DD] dark:border-[#283635] p-5 sm:p-6 shadow-card">
           <EmptyState
             icon="chart"
             title="No spending insights yet"

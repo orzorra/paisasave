@@ -23,6 +23,7 @@ function AddExpenseForm({
   const currency = usePocketwiseStore((s) => s.settings.currency);
   const addTransaction = usePocketwiseStore((s) => s.addTransaction);
   const updateTransaction = usePocketwiseStore((s) => s.updateTransaction);
+  const deleteTransaction = usePocketwiseStore((s) => s.deleteTransaction);
   const addCategory = usePocketwiseStore((s) => s.addCategory);
 
   const prefersReduced = useReducedMotion();
@@ -359,13 +360,28 @@ function AddExpenseForm({
         </label>
       </div>
 
-      {/* Primary Save Button */}
-      <button
-        type="submit"
-        className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-md bg-deep-forest text-light-on-primary font-title text-title-md transition-colors duration-state-change hover:bg-deep-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
-      >
-        {editingTx ? 'Save changes' : 'Save'}
-      </button>
+      {/* Primary Save & Optional Delete */}
+      <div className="space-y-2.5">
+        <button
+          type="submit"
+          className="w-full min-h-[48px] inline-flex items-center justify-center py-3 px-6 rounded-md bg-deep-forest text-light-on-primary font-title text-title-md transition-all duration-150 hover:bg-deep-forest-hover active:translate-y-[2px] motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
+        >
+          {editingTx ? 'Save changes' : 'Save'}
+        </button>
+
+        {editingTx && (
+          <button
+            type="button"
+            onClick={async () => {
+              await deleteTransaction(editingTx.id);
+              closeModal();
+            }}
+            className="w-full min-h-[48px] inline-flex items-center justify-center py-2.5 px-6 rounded-md bg-overspend-soft text-on-overspend-soft dark:bg-dark-surface-container-high dark:text-dark-error font-label font-semibold text-[15px] hover:bg-overspend hover:text-light-on-primary active:translate-y-[2px] motion-reduce:active:translate-y-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-overspend"
+          >
+            Delete entry
+          </button>
+        )}
+      </div>
     </motion.form>
   );
 }

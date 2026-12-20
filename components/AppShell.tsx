@@ -5,11 +5,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  ChartBar,
   CloudCheck,
   DeviceMobile,
+  Flag,
+  House,
   List,
   Plus,
   PlusCircle,
+  SignIn,
+  SignOut,
+  Wallet,
   X,
 } from '@phosphor-icons/react';
 import { usePocketwiseStore } from '@/store/usePocketwiseStore';
@@ -58,6 +64,7 @@ export function AppShell({ title, children }: AppShellProps) {
   const addTransaction = usePocketwiseStore((s) => s.addTransaction);
   const initialized = usePocketwiseStore((s) => s.initialized);
   const authUser = usePocketwiseStore((s) => s.authUser);
+  const signOut = usePocketwiseStore((s) => s.signOut);
   const pendingLocalImport = usePocketwiseStore((s) => s.pendingLocalImport);
   const importLocalDataToCloud = usePocketwiseStore(
     (s) => s.importLocalDataToCloud
@@ -68,7 +75,17 @@ export function AppShell({ title, children }: AppShellProps) {
   const [importError, setImportError] = useState<string | null>(null);
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [quickInput, setQuickInput] = useState('');
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 4);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const [quickFeedback, setQuickFeedback] = useState<{
     kind: 'error' | 'success';
     text: string;
@@ -228,41 +245,52 @@ export function AppShell({ title, children }: AppShellProps) {
     <>
       <ThemeAndFontSync />
       <div className="min-h-screen flex flex-col lg:flex-row bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface overflow-x-clip">
-        {/* Mobile & Tablet Top Nav Bar (< 1024px) */}
-        <div className="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-deep-forest text-light-on-primary border-b border-deep-forest-hover">
-          <div className="flex items-center gap-3">
+        {/* Mobile & Tablet Top Header (< 1024px) */}
+        <header
+          className={`lg:hidden sticky top-0 z-30 bg-deep-forest text-light-on-primary rounded-b-[28px] pt-[env(safe-area-inset-top)] transition-shadow duration-200 ${
+            scrolled
+              ? 'shadow-[0_10px_28px_-6px_rgba(15,61,62,0.34)]'
+              : ''
+          }`}
+        >
+          <div className="flex items-center justify-between px-4 py-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileNavOpen(true)}
+                aria-label="Open navigation menu"
+                className="min-w-[48px] min-h-[48px] -ml-2 inline-flex items-center justify-center rounded-full text-light-on-primary hover:bg-light-on-primary/10 active:translate-y-[2px] motion-reduce:active:translate-y-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+              >
+                <List weight="bold" className="w-6 h-6" aria-hidden="true" />
+              </button>
+              <Link
+                href="/app"
+                className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+              >
+                <Image
+                  src="/paisaflow-icon.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 shrink-0"
+                />
+                <span className="font-display font-semibold text-[20px] text-light-on-primary tracking-tight">
+                  Paisa <span className="text-saffron">Save</span>
+                </span>
+              </Link>
+            </div>
+
             <button
               type="button"
-              onClick={() => setMobileNavOpen(true)}
-              aria-label="Open navigation menu"
-              className="p-2 -ml-1 rounded-md text-light-on-primary hover:bg-light-on-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+              onClick={() => openAddModal()}
+              aria-label="Add expense"
+              className="h-[44px] inline-flex items-center gap-1.5 px-4 rounded-full bg-saffron text-on-saffron font-label font-semibold text-[15px] shadow-sm hover:bg-saffron-soft active:translate-y-[2px] motion-reduce:active:translate-y-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary"
             >
-              <List weight="bold" className="w-6 h-6" aria-hidden="true" />
+              <Plus weight="bold" className="w-4 h-4" aria-hidden="true" />
+              <span>Add</span>
             </button>
-            <Link href="/app" className="flex items-center gap-2.5">
-              <Image
-                src="/paisaflow-icon.svg"
-                alt=""
-                width={32}
-                height={32}
-                className="w-8 h-8 shrink-0"
-              />
-              <span className="font-display font-semibold text-headline-md text-light-on-primary tracking-tight">
-                Paisa <span className="text-saffron">Save</span>
-              </span>
-            </Link>
           </div>
-
-          <button
-            type="button"
-            onClick={() => openAddModal()}
-            aria-label="Add expense"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] hover:bg-saffron-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary"
-          >
-            <Plus weight="bold" className="w-4 h-4" aria-hidden="true" />
-            <span>Add</span>
-          </button>
-        </div>
+        </header>
 
         {/* Mobile Slide-Over Drawer */}
         {mobileNavOpen && (
@@ -273,19 +301,101 @@ export function AppShell({ title, children }: AppShellProps) {
             aria-label="Navigation menu"
           >
             <div
-              className="fixed inset-0 bg-ink/55"
+              className="fixed inset-0 bg-ink/55 backdrop-blur-[2px]"
               onClick={() => setMobileNavOpen(false)}
             />
-            <aside className="relative z-10 w-64 max-w-[80vw] bg-deep-forest text-light-on-primary min-h-full flex flex-col justify-between p-5 border-r border-deep-forest-hover">
+            <aside className="relative z-10 w-72 max-w-[82vw] bg-deep-forest text-light-on-primary min-h-full flex flex-col justify-between p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] border-r border-deep-forest-hover">
               <button
                 type="button"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="Close navigation menu"
-                className="absolute top-4 right-4 p-2 rounded-md text-light-on-primary/80 hover:text-light-on-primary hover:bg-light-on-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                className="absolute top-4 right-4 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-light-on-primary/80 hover:text-light-on-primary hover:bg-light-on-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
               >
                 <X weight="bold" className="w-5 h-5" aria-hidden="true" />
               </button>
-              {renderSidebarContent(() => setMobileNavOpen(false))}
+
+              <div className="space-y-6">
+                {/* Profile Summary */}
+                <Link
+                  href="/app/settings"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="flex items-center gap-3 p-2.5 pr-10 rounded-[16px] bg-white/[0.08] hover:bg-white/[0.12] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-full bg-saffron text-on-saffron inline-flex items-center justify-center font-title text-[15px] font-semibold shrink-0">
+                    {!initialized && !authUser
+                      ? ''
+                      : getProfileInitials(authUser?.email)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-label font-semibold text-[14px] text-light-on-primary truncate">
+                      {authUser?.email ?? 'Guest user'}
+                    </p>
+                    <p className="font-label text-[12px] text-light-on-primary/70">
+                      {authUser ? 'Profile & cloud backup' : 'On this device'}
+                    </p>
+                  </div>
+                </Link>
+
+                {/* Primary Drawer Links */}
+                <nav aria-label="Drawer navigation" className="space-y-1.5">
+                  {NAV_ITEMS.map(({ href, label, icon }) => {
+                    const isActive =
+                      href === '/app'
+                        ? pathname === '/app'
+                        : pathname.startsWith(href);
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        onClick={() => setMobileNavOpen(false)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`relative flex items-center gap-3 px-3.5 min-h-[48px] rounded-md font-title text-title-md transition-colors ${
+                          isActive
+                            ? 'bg-white/[0.12] text-light-on-primary'
+                            : 'text-light-on-primary/80 hover:text-light-on-primary hover:bg-white/[0.07]'
+                        }`}
+                      >
+                        <SidebarIcon
+                          name={icon}
+                          className={`w-5 h-5 shrink-0 ${
+                            isActive ? 'text-saffron' : 'text-light-on-primary/80'
+                          }`}
+                        />
+                        <span>{label}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              {/* Account Section */}
+              <div className="pt-4 border-t border-light-on-primary/15 space-y-2">
+                <p className="px-2 font-label text-[11px] uppercase tracking-[0.1em] text-light-on-primary/60">
+                  Account
+                </p>
+                {authUser ? (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      setMobileNavOpen(false);
+                      await signOut();
+                    }}
+                    className="w-full flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-light-on-primary/85 hover:bg-white/[0.08] font-label font-semibold text-[15px]"
+                  >
+                    <SignOut weight="duotone" className="w-5 h-5 text-saffron" aria-hidden="true" />
+                    <span>Sign out</span>
+                  </button>
+                ) : (
+                  <Link
+                    href="/auth/login"
+                    onClick={() => setMobileNavOpen(false)}
+                    className="w-full flex items-center gap-3 px-3.5 min-h-[48px] rounded-md bg-saffron text-on-saffron font-label font-semibold text-[15px]"
+                  >
+                    <SignIn weight="duotone" className="w-5 h-5" aria-hidden="true" />
+                    <span>Log in / Back up</span>
+                  </Link>
+                )}
+              </div>
             </aside>
           </div>
         )}
@@ -297,7 +407,7 @@ export function AppShell({ title, children }: AppShellProps) {
 
         {/* Main Content Area */}
         <main className="flex-1 min-w-0 flex flex-col">
-          <div className="w-full flex-1 flex flex-col px-4 py-4 sm:px-6 lg:py-4 space-y-4">
+          <div className="w-full flex-1 flex flex-col px-4 pt-4 pb-28 sm:px-6 lg:py-4 lg:pb-6 space-y-4">
             {pendingLocalImport && (
               <div
                 role="status"
@@ -406,7 +516,7 @@ export function AppShell({ title, children }: AppShellProps) {
                       : 'Guest profile and settings'
                   }
                   title={authUser?.email ?? 'Guest (on this device)'}
-                  className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full bg-deep-forest dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container inline-flex items-center justify-center font-title text-title-md border border-soft-border dark:border-dark-outline-variant shadow-card hover:bg-deep-forest-hover dark:hover:bg-deep-forest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
+                  className="hidden lg:inline-flex w-11 h-11 shrink-0 rounded-full bg-deep-forest dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container items-center justify-center font-title text-title-md border border-soft-border dark:border-dark-outline-variant shadow-card hover:bg-deep-forest-hover dark:hover:bg-deep-forest transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
                 >
                   {!initialized && !authUser ? '' : getProfileInitials(authUser?.email)}
                 </Link>
@@ -416,6 +526,78 @@ export function AppShell({ title, children }: AppShellProps) {
             {children}
           </div>
         </main>
+
+        {/* Mobile Bottom Tab Bar (< 1024px) */}
+        <nav
+          aria-label="Bottom navigation"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-pure-white/95 dark:bg-dark-surface-container/95 backdrop-blur-md border-t border-soft-border dark:border-dark-outline-variant pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_-6px_rgba(15,61,62,0.1)]"
+        >
+          <div className="grid grid-cols-5 items-end px-1.5 pt-1.5 pb-1">
+            {[
+              { href: '/app', label: 'Home', icon: 'home' as const },
+              { href: '/app/budgets', label: 'Budgets', icon: 'budgets' as const },
+              null,
+              { href: '/app/goals', label: 'Goals', icon: 'goals' as const },
+              { href: '/app/insights', label: 'Insights', icon: 'insights' as const },
+            ].map((item) => {
+              if (!item) {
+                return (
+                  <div
+                    key="center-add"
+                    className="flex flex-col items-center justify-end"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => openAddModal()}
+                      aria-label="Add expense"
+                      className="-translate-y-[18px] w-[60px] h-[60px] rounded-full bg-deep-forest text-light-on-primary inline-flex items-center justify-center ring-4 ring-light-surface dark:ring-dark-surface shadow-[0_10px_24px_rgba(15,61,62,0.3)] hover:bg-deep-forest-hover active:translate-y-[-16px] motion-reduce:active:translate-y-[-18px] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+                    >
+                      <Plus weight="bold" className="w-6 h-6" aria-hidden="true" />
+                    </button>
+                  </div>
+                );
+              }
+
+              const active =
+                item.href === '/app'
+                  ? pathname === '/app'
+                  : pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron ${
+                    active
+                      ? 'text-deep-forest dark:text-saffron font-semibold'
+                      : 'text-secondary-ink dark:text-dark-on-surface-variant font-medium'
+                  }`}
+                >
+                  {item.icon === 'home' && (
+                    <House weight="duotone" className="w-5 h-5" aria-hidden="true" />
+                  )}
+                  {item.icon === 'budgets' && (
+                    <Wallet weight="duotone" className="w-5 h-5" aria-hidden="true" />
+                  )}
+                  {item.icon === 'goals' && (
+                    <Flag weight="duotone" className="w-5 h-5" aria-hidden="true" />
+                  )}
+                  {item.icon === 'insights' && (
+                    <ChartBar weight="duotone" className="w-5 h-5" aria-hidden="true" />
+                  )}
+                  <span className="text-[12px] leading-none">{item.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`w-5 h-[3px] rounded-full mt-0.5 transition-opacity duration-150 ${
+                      active ? 'bg-saffron opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
       </div>
 
       <AddExpenseModal />

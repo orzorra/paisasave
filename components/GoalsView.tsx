@@ -116,7 +116,7 @@ export function GoalsView() {
       </section>
 
       {allocation.goalProgressList.length === 0 ? (
-        <section className="flex-1 flex flex-col bg-pure-white dark:bg-dark-surface-container rounded-lg border border-soft-border dark:border-dark-outline-variant p-6 shadow-card">
+        <section className="flex-1 flex flex-col bg-[#FFF8E1] dark:bg-[rgba(232,163,61,0.13)] rounded-[24px] border border-[#F0DEA6] dark:border-[#3A3526] p-5 sm:p-6 shadow-card">
           <EmptyState
             icon="wallet"
             title="No goals yet. Pick something to save for."
