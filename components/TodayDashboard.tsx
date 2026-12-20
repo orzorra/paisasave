@@ -232,6 +232,16 @@ export function TodayDashboard() {
       ? overview.monthSoFarPaise - lastMonthPacePaise
       : 0;
 
+  const formattedLeftToday = formatMoney(overview.leftTodayPaise, currency);
+  const ringAmountSizeCls =
+    formattedLeftToday.length <= 6
+      ? 'text-[26px]'
+      : formattedLeftToday.length <= 9
+        ? 'text-[20px]'
+        : formattedLeftToday.length <= 12
+          ? 'text-[17px]'
+          : 'text-[14px]';
+
   return (
     <div className="space-y-3 lg:space-y-4">
       {/* a) Greeting line */}
@@ -300,17 +310,19 @@ export function TodayDashboard() {
                 transition={{ duration: 0.4, ease: 'easeOut' }}
               />
             </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-              <span className="font-label text-[12px] text-secondary-ink dark:text-dark-on-surface-variant">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+              <span className="font-label text-[11.5px] text-secondary-ink dark:text-dark-on-surface-variant">
                 Left today
               </span>
-              <span className="font-display font-semibold text-[32px] leading-[1.1] text-ink dark:text-dark-on-surface tabular-nums mt-0.5">
+              <span
+                className={`font-display font-semibold ${ringAmountSizeCls} leading-[1.15] text-ink dark:text-dark-on-surface tabular-nums mt-0.5 max-w-[124px]`}
+              >
                 <AnimatedNumber
                   value={overview.leftTodayPaise}
                   formatter={(v) => formatMoney(v, currency)}
                 />
               </span>
-              <span className="font-label font-semibold text-[12px] text-secondary-ink dark:text-dark-on-surface-variant tabular-nums mt-0.5">
+              <span className="font-label font-semibold text-[11.5px] text-secondary-ink dark:text-dark-on-surface-variant tabular-nums mt-0.5">
                 {overview.pctLeft}% left
               </span>
             </div>
@@ -361,7 +373,7 @@ export function TodayDashboard() {
                 </span>
               </div>
               <div className="mt-2">
-                <p className="font-display font-semibold text-[28px] leading-[1.15] text-ink dark:text-dark-on-surface tabular-nums">
+                <p className="font-display font-semibold text-[22px] sm:text-[26px] leading-[1.15] text-ink dark:text-dark-on-surface tabular-nums truncate">
                   <AnimatedNumber
                     value={overview.spentTodayPaise}
                     formatter={(v) => formatMoney(v, currency)}
@@ -392,7 +404,7 @@ export function TodayDashboard() {
                 </span>
               </div>
               <div className="mt-2">
-                <p className="font-display font-semibold text-[28px] leading-[1.15] text-ink dark:text-dark-on-surface tabular-nums">
+                <p className="font-display font-semibold text-[22px] sm:text-[26px] leading-[1.15] text-ink dark:text-dark-on-surface tabular-nums truncate">
                   <AnimatedNumber
                     value={overview.earnedTodayPaise}
                     formatter={(v) => formatMoney(v, currency)}

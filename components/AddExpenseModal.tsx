@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Backspace, Plus, X } from '@phosphor-icons/react';
+import { Backspace, CircleNotch, Plus, X } from '@phosphor-icons/react';
 import { usePocketwiseStore } from '@/store/usePocketwiseStore';
 import {
   getCurrencySymbol,
@@ -28,6 +28,8 @@ function AddExpenseForm({
 
   const prefersReduced = useReducedMotion();
   const amountRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const [type, setType] = useState<TransactionType>(
     editingTx?.type ?? 'expense'
@@ -97,6 +99,7 @@ function AddExpenseForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submittingRef.current) return;
     const paise = parseAmountToPaise(amountStr);
     if (!paise) {
       setError('Enter a valid amount greater than zero.');
@@ -121,25 +124,32 @@ function AddExpenseForm({
       isoDate = new Date(y, (m || 1) - 1, d || 1, 12, 0, 0).toISOString();
     }
 
-    if (editingTx) {
-      await updateTransaction({
-        ...editingTx,
-        type,
-        amountPaise: paise,
-        categoryId,
-        note: note.trim(),
-        date: isoDate,
-      });
-    } else {
-      await addTransaction({
-        type,
-        amountPaise: paise,
-        categoryId,
-        note: note.trim(),
-        date: isoDate,
-      });
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      if (editingTx) {
+        await updateTransaction({
+          ...editingTx,
+          type,
+          amountPaise: paise,
+          categoryId,
+          note: note.trim(),
+          date: isoDate,
+        });
+      } else {
+        await addTransaction({
+          type,
+          amountPaise: paise,
+          categoryId,
+          note: note.trim(),
+          date: isoDate,
+        });
+      }
+      closeModal();
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
-    closeModal();
   }
 
   const symbol = getCurrencySymbol(currency);
@@ -364,21 +374,51 @@ function AddExpenseForm({
       <div className="space-y-2.5">
         <button
           type="submit"
-          className="w-full min-h-[48px] inline-flex items-center justify-center py-3 px-6 rounded-md bg-deep-forest text-light-on-primary font-title text-title-md transition-all duration-150 hover:bg-deep-forest-hover active:translate-y-[2px] motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
+          disabled={submitting}
+          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-6 rounded-md bg-deep-forest text-light-on-primary font-title text-title-md transition-all duration-150 hover:bg-deep-forest-hover disabled:opacity-70 disabled:cursor-not-allowed active:translate-y-[2px] motion-reduce:active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
         >
-          {editingTx ? 'Save changes' : 'Save'}
+          {submitting && (
+            <CircleNotch
+              weight="bold"
+              className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0"
+              aria-hidden="true"
+            />
+          )}
+          <span>
+            {submitting
+              ? 'Saving...'
+              : editingTx
+                ? 'Save changes'
+                : 'Save'}
+          </span>
         </button>
 
         {editingTx && (
           <button
             type="button"
+            disabled={submitting}
             onClick={async () => {
-              await deleteTransaction(editingTx.id);
-              closeModal();
+              if (submittingRef.current) return;
+              submittingRef.current = true;
+              setSubmitting(true);
+              try {
+                await deleteTransaction(editingTx.id);
+                closeModal();
+              } finally {
+                submittingRef.current = false;
+                setSubmitting(false);
+              }
             }}
-            className="w-full min-h-[48px] inline-flex items-center justify-center py-2.5 px-6 rounded-md bg-overspend-soft text-on-overspend-soft dark:bg-dark-surface-container-high dark:text-dark-error font-label font-semibold text-[15px] hover:bg-overspend hover:text-light-on-primary active:translate-y-[2px] motion-reduce:active:translate-y-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-overspend"
+            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-md bg-overspend-soft text-on-overspend-soft dark:bg-dark-surface-container-high dark:text-dark-error font-label font-semibold text-[15px] hover:bg-overspend hover:text-light-on-primary disabled:opacity-70 disabled:cursor-not-allowed active:translate-y-[2px] motion-reduce:active:translate-y-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-overspend"
           >
-            Delete entry
+            {submitting && (
+              <CircleNotch
+                weight="bold"
+                className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0"
+                aria-hidden="true"
+              />
+            )}
+            <span>Delete entry</span>
           </button>
         )}
       </div>

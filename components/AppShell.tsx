@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -77,6 +77,7 @@ export function AppShell({ title, children }: AppShellProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [quickInput, setQuickInput] = useState('');
+  const quickSubmittingRef = useRef(false);
 
   useEffect(() => {
     function onScroll() {
@@ -121,28 +122,34 @@ export function AppShell({ title, children }: AppShellProps) {
 
   async function handleQuickAdd(e: React.FormEvent) {
     e.preventDefault();
+    if (quickSubmittingRef.current) return;
     const res = parseQuickAdd(quickInput, categories);
     if (!res.ok) {
       setQuickFeedback({ kind: 'error', text: res.error });
       return;
     }
 
-    await addTransaction({
-      type: res.data.type,
-      amountPaise: res.data.amountPaise,
-      categoryId: res.data.categoryId,
-      note: res.data.note,
-      date: new Date().toISOString(),
-    });
+    quickSubmittingRef.current = true;
+    try {
+      await addTransaction({
+        type: res.data.type,
+        amountPaise: res.data.amountPaise,
+        categoryId: res.data.categoryId,
+        note: res.data.note,
+        date: new Date().toISOString(),
+      });
 
-    const catName =
-      categories.find((c) => c.id === res.data.categoryId)?.name ?? 'Entry';
-    setQuickInput('');
-    setQuickFeedback({
-      kind: 'success',
-      text: `Added ${catName} (${formatMoney(res.data.amountPaise, currency)})`,
-    });
-    setTimeout(() => setQuickFeedback(null), 3000);
+      const catName =
+        categories.find((c) => c.id === res.data.categoryId)?.name ?? 'Entry';
+      setQuickInput('');
+      setQuickFeedback({
+        kind: 'success',
+        text: `Added ${catName} (${formatMoney(res.data.amountPaise, currency)})`,
+      });
+      setTimeout(() => setQuickFeedback(null), 3000);
+    } finally {
+      quickSubmittingRef.current = false;
+    }
   }
 
   function renderSidebarContent(onNavigate?: () => void) {

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CaretDown, X } from '@phosphor-icons/react';
+import { CaretDown, CircleNotch, X } from '@phosphor-icons/react';
 import { usePocketwiseStore } from '@/store/usePocketwiseStore';
 import {
   formatMoney,
@@ -41,6 +41,8 @@ function PlanItemForm({
 
   const prefersReduced = useReducedMotion();
   const amountRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const incomePaise = resolveMonthlyIncomePaise(
     plan,
@@ -146,6 +148,7 @@ function PlanItemForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (isOtherSelected && !otherName.trim()) {
       setError('Please enter a name for Other.');
       return;
@@ -155,47 +158,54 @@ function PlanItemForm({
       return;
     }
 
-    let targetCategoryId = categoryId;
-    if (isOtherSelected) {
-      const created = await addCategory(otherName.trim(), 'Tag');
-      targetCategoryId = created.id;
-    }
-
-    let dailyLimitPaise: number | undefined;
-    if (type === 'spending') {
-      if (dailyStr.trim()) {
-        const parsedDaily = parseAmountToPaise(dailyStr);
-        if (!parsedDaily) {
-          setError('Daily limit must be greater than zero.');
-          return;
-        }
-        if (parsedDaily > parsedAmountPaise) {
-          setError('Daily limit cannot be greater than the monthly amount.');
-          return;
-        }
-        dailyLimitPaise = parsedDaily;
-      } else {
-        dailyLimitPaise = suggestDailyLimitPaise(
-          parsedAmountPaise,
-          currentMonth
-        );
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      let targetCategoryId = categoryId;
+      if (isOtherSelected) {
+        const created = await addCategory(otherName.trim(), 'Tag');
+        targetCategoryId = created.id;
       }
+
+      let dailyLimitPaise: number | undefined;
+      if (type === 'spending') {
+        if (dailyStr.trim()) {
+          const parsedDaily = parseAmountToPaise(dailyStr);
+          if (!parsedDaily) {
+            setError('Daily limit must be greater than zero.');
+            return;
+          }
+          if (parsedDaily > parsedAmountPaise) {
+            setError('Daily limit cannot be greater than the monthly amount.');
+            return;
+          }
+          dailyLimitPaise = parsedDaily;
+        } else {
+          dailyLimitPaise = suggestDailyLimitPaise(
+            parsedAmountPaise,
+            currentMonth
+          );
+        }
+      }
+
+      const res = await savePlanItem({
+        id: editingItem?.id,
+        categoryId: targetCategoryId,
+        type,
+        amountPaise: parsedAmountPaise,
+        dailyLimitPaise,
+      });
+
+      if (!res.ok) {
+        setError(res.error);
+        return;
+      }
+
+      onClose();
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
     }
-
-    const res = await savePlanItem({
-      id: editingItem?.id,
-      categoryId: targetCategoryId,
-      type,
-      amountPaise: parsedAmountPaise,
-      dailyLimitPaise,
-    });
-
-    if (!res.ok) {
-      setError(res.error);
-      return;
-    }
-
-    onClose();
   }
 
   const symbol = getCurrencySymbol(currency);
@@ -459,9 +469,23 @@ function PlanItemForm({
 
       <button
         type="submit"
-        className="w-full inline-flex items-center justify-center py-3.5 px-6 rounded-md bg-deep-forest text-light-on-primary font-label font-semibold text-[15px] transition-colors duration-state-change hover:bg-deep-forest-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
+        disabled={submitting}
+        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-md bg-deep-forest text-light-on-primary font-label font-semibold text-[15px] transition-colors duration-state-change hover:bg-deep-forest-hover disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
       >
-        {editingItem ? 'Save changes' : 'Add to plan'}
+        {submitting && (
+          <CircleNotch
+            weight="bold"
+            className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0"
+            aria-hidden="true"
+          />
+        )}
+        <span>
+          {submitting
+            ? 'Saving...'
+            : editingItem
+              ? 'Save changes'
+              : 'Add to plan'}
+        </span>
       </button>
     </motion.form>
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { X } from '@phosphor-icons/react';
+import { CircleNotch, X } from '@phosphor-icons/react';
 import { usePocketwiseStore } from '@/store/usePocketwiseStore';
 import {
   formatMoney,
@@ -36,6 +36,8 @@ function GoalForm({
   const saveGoal = usePocketwiseStore((s) => s.saveGoal);
   const prefersReduced = useReducedMotion();
   const nameRef = useRef<HTMLInputElement>(null);
+  const submittingRef = useRef(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const [name, setName] = useState(editingGoal?.name ?? '');
   const [targetStr, setTargetStr] = useState(
@@ -70,6 +72,7 @@ function GoalForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submittingRef.current) return;
     if (!name.trim()) {
       setError('Enter a name for your goal.');
       return;
@@ -79,14 +82,21 @@ function GoalForm({
       return;
     }
 
-    await saveGoal({
-      id: editingGoal?.id,
-      name: name.trim(),
-      targetAmountPaise: targetPaise,
-      targetDate: targetDate || undefined,
-      iconKey,
-    });
-    onClose();
+    submittingRef.current = true;
+    setSubmitting(true);
+    try {
+      await saveGoal({
+        id: editingGoal?.id,
+        name: name.trim(),
+        targetAmountPaise: targetPaise,
+        targetDate: targetDate || undefined,
+        iconKey,
+      });
+      onClose();
+    } finally {
+      submittingRef.current = false;
+      setSubmitting(false);
+    }
   }
 
   const symbol = getCurrencySymbol(currency);
@@ -220,9 +230,23 @@ function GoalForm({
 
       <button
         type="submit"
-        className="w-full py-3.5 px-6 rounded-md bg-deep-forest text-light-on-primary font-label font-semibold text-[15px] hover:bg-deep-forest-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
+        disabled={submitting}
+        className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-md bg-deep-forest text-light-on-primary font-label font-semibold text-[15px] hover:bg-deep-forest-hover disabled:opacity-70 disabled:cursor-not-allowed transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron focus-visible:ring-offset-2"
       >
-        {editingGoal ? 'Save changes' : 'Create goal'}
+        {submitting && (
+          <CircleNotch
+            weight="bold"
+            className="w-4 h-4 animate-spin motion-reduce:animate-none shrink-0"
+            aria-hidden="true"
+          />
+        )}
+        <span>
+          {submitting
+            ? 'Saving...'
+            : editingGoal
+              ? 'Save changes'
+              : 'Create goal'}
+        </span>
       </button>
     </motion.form>
   );
