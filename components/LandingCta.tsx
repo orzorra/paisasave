@@ -91,7 +91,7 @@ export function LandingTopCta() {
       )}
       <Link
         href="/app"
-        className="inline-flex items-center justify-center gap-1.5 sm:min-w-[118px] px-3 sm:px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] sm:text-[15px] whitespace-nowrap shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
+        className="inline-flex items-center justify-center gap-1.5 sm:min-w-[118px] px-3 sm:px-4 py-2 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[14px] sm:text-[15px] whitespace-nowrap shadow-sm hover:bg-saffron-soft hover:-translate-y-0.5 active:translate-y-[2px] motion-reduce:transform-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
       >
         <span>{isReturning ? 'Start saving' : 'Start free'}</span>
         <ArrowRight weight="bold" className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -108,7 +108,7 @@ export function LandingHeroCta() {
       <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
         <Link
           href="/app"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-w-[168px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-w-[168px] px-6 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 active:translate-y-[2px] motion-reduce:transform-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-forest focus-visible:ring-offset-2"
         >
           <span>{isReturning ? 'Start saving' : 'Start free'}</span>
           <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function LandingHeroCta() {
         {!hasSession && (
           <Link
             href="/auth/login"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-3.5 rounded-md border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            className="hidden sm:inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-soft-border bg-pure-white text-ink font-label font-semibold text-[16px] shadow-card hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-[2px] motion-reduce:transform-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
           >
             Log in
           </Link>
@@ -128,5 +128,19 @@ export function LandingHeroCta() {
           : 'Free. No sign-up needed to try.'}
       </p>
     </div>
+  );
+}
+
+export function LandingBandCta() {
+  const { isReturning } = useVisitorAuthState();
+
+  return (
+    <Link
+      href="/app"
+      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-w-[168px] px-7 py-3.5 rounded-md bg-saffron text-on-saffron font-label font-semibold text-[16px] shadow-card hover:bg-saffron-soft hover:-translate-y-0.5 active:translate-y-[2px] motion-reduce:transform-none transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-deep-forest"
+    >
+      <span>{isReturning ? 'Start saving' : 'Start free'}</span>
+      <ArrowRight weight="bold" className="w-4 h-4" aria-hidden="true" />
+    </Link>
   );
 }
